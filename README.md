@@ -19,7 +19,10 @@ Node.js 24가 필요합니다. 처음 실행하면 패키지를 설치하고 웹
 # 터미널 1 — 서버
 cd server && npm ci && npm run dev
 
-# 터미널 2 — 웹 클라이언트 (디버그용)
+# 터미널 2 — 새 클라이언트 (Phaser). 지금은 맵, 캐릭터, 우클릭 이동까지
+cd client && npm ci && npm run dev        # http://localhost:5173
+
+# (옛 클라이언트로 미니언·포탑·사격까지 보려면)
 cd client-web && npm ci && npm run dev
 ```
 
@@ -27,7 +30,7 @@ cd client-web && npm ci && npm run dev
 
 ```
 server/         게임 서버 (Colyseus, TypeScript)
-client/         Phaser 클라이언트 (본 클라이언트, P0-C1에서 생성)
+client/         Phaser 클라이언트 (본 클라이언트)
 client-unity/   옛 Unity 클라이언트 (제거 예정)
 client-web/     옛 Three.js 클라이언트 (제거 예정, 지금은 이걸로 실행)
 shared/         공용 데이터 (밸런스, 맵)

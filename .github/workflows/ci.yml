@@ -35,8 +35,27 @@ jobs:
             exit 1
           fi
 
+  client:
+    name: Client (Phaser) — typecheck & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
+
   client-web:
-    name: Web client — build
+    name: Old web client — build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
