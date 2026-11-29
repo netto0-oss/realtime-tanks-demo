@@ -1,6 +1,6 @@
 # Lanefall
 
-3v3 · 1라인 MOBA. 서버 권위형 실시간 대전 (Colyseus) + Unity 클라이언트.
+3v3 · 1라인 2D 도트 MOBA. 서버 권위형 실시간 대전 (Colyseus) + Phaser 웹 클라이언트.
 
 > 현재 상태: **Phase 0 (정리 & 기반)** — 기존 탱크 데모 기반 프로토타입을 MOBA 구조로 전환 중.
 > 전체 계획은 [`docs/PLAN.md`](docs/PLAN.md).
@@ -27,8 +27,9 @@ cd client-web && npm ci && npm run dev
 
 ```
 server/         게임 서버 (Colyseus, TypeScript)
-client-unity/   Unity 6 클라이언트 (본 클라이언트)
-client-web/     Three.js 클라이언트 (동결, 디버그용)
+client/         Phaser 클라이언트 (본 클라이언트, P0-C1에서 생성)
+client-unity/   옛 Unity 클라이언트 (제거 예정)
+client-web/     옛 Three.js 클라이언트 (제거 예정, 지금은 이걸로 실행)
 shared/         공용 데이터 (밸런스, 맵)
 docs/           계획, 작업 흐름, 알려진 문제, 에셋 출처
 AGENTS.md       AI·사람 공통 작업 규칙 (CLAUDE.md가 불러옴)

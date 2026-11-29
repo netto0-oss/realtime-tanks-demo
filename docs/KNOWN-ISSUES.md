@@ -13,11 +13,9 @@
 - **블록 모서리 NaN** (재현함): `Block.collideCircle`이 원 중심이 모서리와 정확히 같을 때 `NaN` 반환. → [P0-A3](briefs/P0-A3-single-damage-path.md)
 - 전체 리뷰와 작업 지시서: [`review/2026-11-29-code-quality.md`](review/2026-11-29-code-quality.md), [`briefs/`](briefs/README.md)
 
-## Unity 클라이언트
+## 옛 클라이언트 (제거 예정 → P0-C4)
 
-- 미니언·포탑을 그리지 않음 (스키마는 재생성 완료, 콜백·표현 미구현)
-- 입력이 원본 데모 방식(WASD + 마우스 조준 + 좌클릭 사격)
-- Unity 빌드는 CI에서 검사하지 않음 (GameCI는 Unity 라이선스 시크릿이 필요)
+- `client-web/` 타입 오류 15건과 `client-unity/`의 미구현 항목은 고치지 않는다. 새 클라이언트 `client/`로 대체한다.
 
 ## 게임 로직 (Phase 1~2 대상)
 
