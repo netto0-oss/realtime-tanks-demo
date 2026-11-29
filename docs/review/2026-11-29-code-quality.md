@@ -5,6 +5,8 @@
 - 방식: 리뷰어는 제품 코드를 고치지 않습니다. 고칠 일은 전부 [`docs/briefs/`](../briefs/README.md)의 작업 지시서로 넘깁니다.
 - 표기: **Critical** 막아야 함 / *(표기 없음)* 필수 / **Consider** 하면 좋음 / **Nit** 무시 가능 / **FYI** 참고
 
+> **2026-11-29 추가**: 이 리뷰 뒤에 방향이 2D 도트 + Phaser 클라이언트로 확정됐다. S8·S10(Unity)과 S14(Three.js 클라)는 옛 클라이언트 제거(P0-C4)로 대체된다. 서버 항목(S1~S7, S9)은 그대로 유효하다.
+
 ---
 
 ## 1. 표준 축 — 코드가 좋은가
@@ -46,7 +48,7 @@ Phase 1에서 챔피언·미니언·포탑이 서로 때리게 되면 이 조합
 
 **S8. `client-unity/Assets/Scripts/GameManager.cs`(647줄)에 책임이 6가지** — 규칙 1
 접속, 맵 생성, 입력 전송, 카메라, HUD(`OnGUI`), 폭발 이펙트, 리더보드가 한 MonoBehaviour에 있습니다. Unity가 본 클라이언트이므로 미니언·포탑 표시를 넣기 전에 나눠야 합니다.
-→ [P0-C1](../briefs/P0-C1-split-unity-gamemanager.md)
+→ [P0-C4](../briefs/P0-C4-remove-old-clients.md)(옛 클라이언트 제거로 대체)
 
 ### Consider
 
@@ -55,7 +57,7 @@ Phase 1에서 챔피언·미니언·포탑이 서로 때리게 되면 이 조합
 
 **S10. Unity 프로젝트가 기본 렌더 파이프라인(Built-in)**
 `GraphicsSettings.asset`의 `m_CustomRenderPipeline`이 비어 있고 URP 패키지가 없습니다. 스크립트도 `Shader.Find("Standard")`를 씁니다. 아트 작업을 시작한 뒤에 URP로 옮기면 머티리얼을 전부 다시 만들어야 하니, 옮길지는 지금 정해야 합니다.
-→ [P0-C3](../briefs/P0-C3-urp-decision.md) (Cory 결정 필요)
+→ [P0-C4](../briefs/P0-C4-remove-old-clients.md)(옛 클라이언트 제거로 대체)
 
 **S11. 쓰이지 않는 것으로 보이는 필드·요소** — 삭제하지 말고 결정만
 아래는 grep으로 확인한 후보입니다. 데드 코드 규칙에 따라 지우지 않고 표시만 합니다.
@@ -74,7 +76,7 @@ Phase 1에서 챔피언·미니언·포탑이 서로 때리게 되면 이 조합
 
 ### FYI
 
-- **S14.** `client-web/src/Game.ts`는 751줄에 `as any`가 10개 있고, 총알·아이템은 다른 엔티티와 달리 클래스 없이 즉석 메시로 만듭니다. 웹 클라는 동결이라 지시서를 만들지 않았습니다. 타입 오류 15건만 [P0-D2](../briefs/P0-D2-client-web-types.md)로 정리합니다.
+- **S14.** `client-web/src/Game.ts`는 751줄에 `as any`가 10개 있고, 총알·아이템은 다른 엔티티와 달리 클래스 없이 즉석 메시로 만듭니다. 웹 클라는 동결이라 지시서를 만들지 않았습니다. 타입 오류 15건만 [P0-C4](../briefs/P0-C4-remove-old-clients.md)(옛 클라이언트 제거로 대체)로 정리합니다.
 - **S15.** Colyseus 최신은 0.18 계열입니다(npm 기준 `colyseus` 0.18.12, 이 리포는 0.17.8). 업그레이드는 Unity SDK 호환까지 같이 봐야 하는 별도 결정이라 Phase 0에는 넣지 않았습니다.
 
 ---

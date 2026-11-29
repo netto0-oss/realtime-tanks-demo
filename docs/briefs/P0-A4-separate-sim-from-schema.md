@@ -2,8 +2,8 @@
 
 - 담당: Claude
 - 선행: P0-A3 머지
-- 영역: `server/src/sim/**`, `server/src/schema/BattleState.ts`, `server/src/rooms/BattleRoom.ts`, `server/test/**`, `client-unity/Assets/Scripts/Schema/**`(재생성만)
-- 건드리지 말 것: `client-web/src/**`, `client-unity/Assets/Scripts/*.cs`(Schema 폴더 제외)
+- 영역: `server/src/sim/**`, `server/src/schema/BattleState.ts`, `server/src/rooms/BattleRoom.ts`, `server/test/**`, `client-unity/Assets/Scripts/Schema/**`(폴더가 아직 있으면 재생성만)
+- 건드리지 말 것: `client/src/**`, `client-web/**`, `client-unity/Assets/Scripts/*.cs`
 
 ## 목표
 
@@ -11,7 +11,7 @@
 
 ## 하지 말 것
 
-- 동기화되는 필드의 이름·타입·순서를 바꾸지 않는다. 클라이언트(웹·Unity)는 이 작업으로 바뀌면 안 된다.
+- 동기화되는 필드의 이름·타입·순서를 바꾸지 않는다. 클라이언트는 이 작업으로 바뀌면 안 된다.
 - 이름 변경(Tank → Champion)은 하지 않는다. E1에서 한다.
 
 ## 스펙

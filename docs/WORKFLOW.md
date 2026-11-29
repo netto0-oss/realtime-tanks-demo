@@ -9,11 +9,10 @@
 | **GitHub** | 코드·문서·이슈 원본. Projects 보드로 Phase 관리. Actions로 자동 검사 | — |
 | **Claude (Claude Code / claude.ai 프로젝트)** | 주 개발자. 서버 게임 로직, 구조 설계, 리팩터링, 큰 기능. PR에서 `@claude`로 리뷰·수정 요청 | 동시에 같은 파일을 Codex와 작업 |
 | **Codex** | 병렬 작업자. 범위가 명확한 이슈(데이터 입력, 테스트, 작은 버그). Claude PR 교차 리뷰 | 구조를 바꾸는 큰 작업 |
-| **ChatGPT** | 기획 토론(세계관, 챔피언 컨셉, 밸런스), 이미지 생성(컨셉아트, 아이콘, UI 시안, 텍스처 초안) | 코드 원본 수정 |
-| **Visual Studio** | Unity C# 디버깅 (브레이크포인트, Unity 연결) | — |
-| **VS Code** | 서버 TypeScript 편집·디버깅 | — |
-| **Unity (+ Unity MCP)** | 클라이언트, 연출, UI, 맵 아트. MCP로 AI가 씬·프리팹 조작 | 게임 판정 로직 (서버 몫) |
-| **Blender** | 모델 수정, 리깅 보정, 맵 지형·구조물 | — |
+| **ChatGPT** | 기획 토론(세계관, 챔피언 컨셉, 밸런스), 이미지 생성(컨셉아트, 아이콘·타일·이펙트 초안. 캐릭터 애니메이션은 에셋 팩 우선) | 코드 원본 수정 |
+| **VS Code** | 서버·클라이언트 TypeScript 편집·디버깅 (둘 다 같은 언어) | — |
+| **Phaser 클라이언트 (`client/`)** | 화면, 입력, UI, 연출. 전부 코드라 AI가 끝까지 작업·검증 가능 | 게임 판정 로직 (서버 몫) |
+| **Aseprite** (또는 무료 대안 LibreSprite·Piskel) | 도트 스프라이트·타일 제작과 AI 생성 그림 손질 | — |
 
 ## 기능 하나의 흐름
 
@@ -40,7 +39,5 @@
 - [ ] Claude GitHub 앱 설치 (PR에서 `@claude` 사용)
 - [ ] Codex에 이 리포 연결
 - [ ] 브랜치 보호: `master` 직접 푸시 금지, CI 통과 필수
-- [x] Unity 프로젝트 (`client-unity/`, 원본 데모 클라이언트, Colyseus SDK 포함)
-- [ ] Unity Hub로 열어서 서버 접속 확인
-- [ ] Unity MCP 연결
-- [ ] Visual Studio를 Unity 외부 스크립트 편집기로 지정
+- [ ] `client/` 생성 (P0-C1)
+- [ ] Codex에 이 리포 연결 확인 후 1차 이슈 배정
